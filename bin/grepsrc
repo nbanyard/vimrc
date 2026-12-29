@@ -1,0 +1,32 @@
+#!/bin/bash
+
+args=("$@")
+flags=()
+positional=()
+
+# Separate options from positional arguments
+doneflags=false
+for arg in "${args[@]}"; do
+    if [ "$doneflags" = true ]; then
+        positional+=("$arg")
+    else
+        case "$arg" in
+            --) doneflags=true;;
+            -*) flags+=("$arg");;
+            *) doneflags=true; positional+=("$arg");;
+        esac
+    fi
+done
+
+# Pattern is first positional, rest are paths
+pattern="${positional[0]}"
+paths=("${positional[@]:1}")
+
+# If there are no paths, default to current directory
+if [ ${#paths[@]} -eq 0 ]; then
+    paths=(.)
+fi
+
+# Now search
+find "${paths[@]}" \( -type d -name .git -prune \) -o \
+    -type f -exec grep "${flags[@]}" "${pattern}" {} /dev/null \;

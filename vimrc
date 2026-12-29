@@ -8,7 +8,7 @@ let g:NERDTreeWinSize=41
 set ic
 set mouse=nvc
 set hlsearch
-set grepprg=~/bin/grepsrc\ -n
+set grepprg=~/.vim/bin/grepsrc\ -n
 set showmatch
 set wildmode=list:longest,full
 set diffopt=filler,iwhite
